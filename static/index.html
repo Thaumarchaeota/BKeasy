@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8">
+  <title>记账</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="container">
+    <div class="type-switch">
+      <span class="type-switch-slider" aria-hidden="true"></span>
+      <input type="radio" name="type" id="type-expense" value="expense" checked>
+      <label for="type-expense">支出</label>
+      <input type="radio" name="type" id="type-income" value="income">
+      <label for="type-income">收入</label>
+      <input type="radio" name="type" id="type-transfer" value="transfer">
+      <label for="type-transfer">转账</label>
+      <input type="radio" name="type" id="type-advanced" value="advanced">
+      <label for="type-advanced">高级</label>
+    </div>
+    <h1 id="title">支出</h1>
+    <form id="entry-form">
+      <div id="simple-form">
+        <label id="label1">支出类型 (+)</label>
+        <select id="account1" required></select>
+        <label id="label2">资产/信贷账户 (-)</label>
+        <select id="account2" required></select>
+        <label for="amount">金额</label>
+        <input type="number" id="amount" step="0.01" required>
+      </div>
+      <div id="advanced-panel" hidden>
+        <label for="target">写入路径</label>
+        <select id="target" required></select>
+        <label class="postings-label">交易账户</label>
+        <div id="postings"></div>
+        <button type="button" id="add-row">+ 添加账户</button>
+        <p id="balance">合计: 0.00 CNY</p>
+      </div>
+      <label for="entry-date">交易日期</label>
+      <input type="date" id="entry-date" required>
+      <label for="transaction_account">交易账户</label>
+      <input type="text" id="transaction_account">
+      <label for="remark">备注</label>
+      <input type="text" id="remark">
+      <button type="submit" id="submit-btn">记录</button>
+    </form>
+  </div>
+  <script src="/static/app.js"></script>
+</body>
+</html>
